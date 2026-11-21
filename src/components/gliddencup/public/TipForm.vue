@@ -150,8 +150,9 @@
               v-model="picks[ps]"
               v-model:search="searches[ps]"
               :label="ps"
-              :items="participants"
+              :items="itemsFor(ps)"
               :disabled="!editable"
+              :readonly="isLocked(ps)"
               :base-color="pickState(ps) || undefined"
               :hint="wrongHint(ps)"
               :hide-details="!wrongHint(ps)"
@@ -159,11 +160,26 @@
               persistent-placeholder
               placeholder="Tippen"
               :class="['gc-pick', pickState(ps) && `gc-pick--${pickState(ps)}`]"
-              clearable
+              :clearable="!isLocked(ps)"
               density="comfortable"
               auto-select-first
               @blur="autoFill(ps)"
-            />
+            >
+              <!-- Einloggen: Der Tipp ist sicher, der Name verschwindet aus den übrigen Listen. -->
+              <template v-if="clean(picks[ps])" #append-inner>
+                <v-btn
+                  :icon="isLocked(ps) ? 'mdi-lock' : 'mdi-lock-open-variant-outline'"
+                  :aria-label="isLocked(ps) ? 'Entsperren' : 'Einloggen'"
+                  :aria-pressed="isLocked(ps)"
+                  :disabled="!editable"
+                  variant="text"
+                  size="small"
+                  density="comfortable"
+                  @click.stop="locks[ps] = !isLocked(ps)"
+                  @mousedown.stop
+                />
+              </template>
+            </v-autocomplete>
           </v-col>
         </v-row>
 
@@ -268,22 +284,31 @@ const savedMystery = ref('')
 
 const clean = s => (s ?? '').trim()
 const current = () => Object.fromEntries(pseudonyms.value.map(ps => [ps, clean(picks[ps])]))
+
+// Eingeloggt: Der Tipp gilt als sicher, sein Name fehlt in den Listen der anderen Pseudonyme.
+// Ein Schloss ohne Namen zählt nicht, so löst Leeren des Felds es mit.
+const locks = reactive({})
+const savedLocks = ref({})
+const isLocked = ps => !!locks[ps] && !!clean(picks[ps])
+const lockedNames = computed(() => new Map(pseudonyms.value.filter(isLocked).map(ps => [clean(picks[ps]), ps])))
+const itemsFor = ps => participants.value.filter(name => (lockedNames.value.get(name) ?? ps) === ps)
+
 const dirty = computed(() => clean(mystery.value) !== savedMystery.value ||
-  pseudonyms.value.some(ps => clean(picks[ps]) !== (saved.value[ps] ?? '')))
+  pseudonyms.value.some(ps => clean(picks[ps]) !== (saved.value[ps] ?? '') || isLocked(ps) !== !!savedLocks.value[ps]))
 const filled = computed(() => pseudonyms.value.filter(ps => clean(picks[ps])).length)
 const duplicates = computed(() => duplicateNames(current()))
 const duplicatePseudonyms = computed(() => new Set(duplicates.value.flatMap(d => d.pseudonyms)))
 
-// Nach der Auflösung zählt nur noch richtig oder falsch, vorher getippt oder doppelt.
+// Nach der Auflösung zählt nur noch richtig oder falsch, vorher getippt, eingeloggt oder doppelt.
 const truth = computed(() => truthMap(props.tournament))
-const pickState = ps => pickStateOf(clean(picks[ps]), truth.value.get(ps), duplicatePseudonyms.value.has(ps))
+const pickState = ps => pickStateOf(clean(picks[ps]), truth.value.get(ps), duplicatePseudonyms.value.has(ps), isLocked(ps))
 // Nach der Auflösung steht unter falschen Tipps, wer es war.
 function wrongHint (ps) {
   const solution = truth.value.get(ps)
   const pick = clean(picks[ps])
   return solution && pick && pick !== solution ? `war ${solution}` : ''
 }
-const legend = computed(() => pickLegend(truth.value.size > 0))
+const legend = computed(() => pickLegend(truth.value.size > 0, true))
 
 // Aufgeklappt, solange getippt werden kann; ein Klick auf die Überschrift hat Vorrang.
 const picksToggled = ref(null)
@@ -359,6 +384,7 @@ function autoFill (ps) {
 /** Merkt sich den Stand des Servers, ohne die Eingabefelder anzufassen. */
 function rememberTips ({ picks: list, mysteryGuess }) {
   saved.value = Object.fromEntries((list ?? []).map(p => [p.pseudonym, clean(p.playerName)]))
+  savedLocks.value = Object.fromEntries((list ?? []).filter(p => p.locked).map(p => [p.pseudonym, true]))
   savedMystery.value = clean(mysteryGuess)
 }
 
@@ -368,6 +394,8 @@ function applyTips (data = {}) {
   rememberTips(data)
   for (const ps of Object.keys(picks)) delete picks[ps]
   Object.assign(picks, saved.value)
+  for (const ps of Object.keys(locks)) delete locks[ps]
+  Object.assign(locks, savedLocks.value)
   mystery.value = savedMystery.value
 }
 
@@ -398,7 +426,7 @@ function signedOut () {
 }
 
 const tipsPayload = () => ({
-  picks: Object.entries(current()).map(([pseudonym, playerName]) => ({ pseudonym, playerName })),
+  picks: Object.entries(current()).map(([pseudonym, playerName]) => ({ pseudonym, playerName, locked: isLocked(pseudonym) })),
   mysteryGuess: clean(mystery.value),
 })
 const answersPayload = () => openQuestions.value.map(q => ({ questionId: q.id, value: answerValue(q) }))
@@ -468,7 +496,7 @@ async function flush () {
 }
 
 // Auswahlfelder speichern sofort, Freitext und Zahlen erst nach einer Tipppause oder beim Verlassen des Felds.
-watch(() => JSON.stringify(current()), () => saveSoon(0))
+watch(() => JSON.stringify(tipsPayload().picks), () => saveSoon(0))
 watch(mystery, () => saveSoon(TYPING_DELAY))
 watch(() => ({ ...answers }), (now, before) => {
   const typed = questions.value.some(q => q.type === 'NUMBER' && now[q.id] !== before[q.id])

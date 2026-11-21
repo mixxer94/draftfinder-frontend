@@ -4,6 +4,7 @@
  * beides nach und nutzt dieselben Klassen.
  */
 .gc-pick--secondary { --gc-hl: var(--v-theme-secondary); }
+.gc-pick--info { --gc-hl: var(--v-theme-info); }
 .gc-pick--warning { --gc-hl: var(--v-theme-warning); }
 .gc-pick--hit { --gc-hl: var(--v-theme-hit); }
 .gc-pick--miss { --gc-hl: var(--v-theme-miss); }
