@@ -1,11 +1,16 @@
 import { computed, ref } from 'vue'
+import { draftSlides } from './drafts'
 import { summarize } from './reveal'
 
 const GROUPS = [
   { value: 'questions', title: 'Zusatzfragen', noun: 'Frage' },
   { value: 'recognized', title: 'Wer wurde erkannt?', noun: 'Seite' },
   { value: 'players', title: 'Spieler-Vermutungen', noun: 'Seite' },
+  { value: 'maps', title: 'Maps', noun: 'Seite' },
+  { value: 'civs', title: 'Civs', noun: 'Seite' },
   { value: 'ranking', title: 'Rangliste', noun: 'Seite' },
+  { value: 'mapPlayers', title: 'Maps je Spieler', noun: 'Seite' },
+  { value: 'civPlayers', title: 'Civs je Spieler', noun: 'Seite' },
 ]
 
 /**
@@ -15,8 +20,10 @@ const GROUPS = [
  * der Reiter steht, und umgekehrt.
  *
  * Reihenfolge: Zusatzfragen mit Guy Glidden zuletzt, „Wer wurde erkannt?“
- * seitenweise, Spieler-Vermutungen, Rangliste seitenweise. Die Rangliste steht
- * am Ende, damit niemand als Erstes das Endergebnis sieht.
+ * seitenweise, Spieler-Vermutungen, Maps und Civs aus den Drafts (nur mit
+ * Draft-Daten zum Turnier), Rangliste seitenweise, danach Maps und Civs je
+ * Spieler als Nachtrag zum Nachschlagen. Die Rangliste steht so spät, damit
+ * niemand als Erstes das Endergebnis sieht. `groups` enthält nur Gruppen mit Folien.
  */
 export function useRevealDeck (tournament, overview) {
   const summary = computed(() => summarize(tournament.value, overview.value))
@@ -25,6 +32,11 @@ export function useRevealDeck (tournament, overview) {
     const t = tournament.value
     const pages = (group, count) => Array.from({ length: count }, (_, page) =>
       ({ key: `${group}-${page}`, group, item: group, page, of: count }))
+    const drafts = draftSlides(t)
+    const draftSlide = list => s => {
+      const inGroup = list.filter(x => x.group === s.group)
+      return { ...s, key: `${s.item}-${s.page}`, pos: inGroup.indexOf(s), of: inGroup.length }
+    }
     const questions = [...(t.questions ?? []), { id: 'mystery', text: 'Wer ist Guy Glidden?', solution: t.mysteryAnswers?.length ? 1 : null }]
     return [
       ...questions.map((q, i) => ({
@@ -35,7 +47,9 @@ export function useRevealDeck (tournament, overview) {
       })),
       ...pages('recognized', summary.value.recognizedPages.length),
       ...pages('players', 1),
+      ...drafts.overview.map(draftSlide(drafts.overview)),
       ...pages('ranking', summary.value.rankingPages.length),
+      ...drafts.perPlayer.map(draftSlide(drafts.perPlayer)),
     ].map((s, index) => ({ ...s, index, pos: s.pos ?? s.page }))
   })
 
@@ -65,7 +79,9 @@ export function useRevealDeck (tournament, overview) {
     return s.of > 1 ? `${groupOf(s).noun} ${s.pos + 1} von ${s.of}` : ''
   })
 
-  return { slides, index, current, isSolved, needsSolve, atEnd, go, prev, advance, nextLabel, position, groups: GROUPS }
+  const groups = computed(() => GROUPS.filter(g => slides.value.some(s => s.group === g.value)))
+
+  return { slides, index, current, isSolved, needsSolve, atEnd, go, prev, advance, nextLabel, position, groups }
 }
 
 const groupOf = s => GROUPS.find(g => g.value === s.group)

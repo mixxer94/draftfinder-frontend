@@ -1,0 +1,3212 @@
+{
+  "slug": "gc2",
+  "options": {
+    "map": {
+      "Fez": {
+        "name": "Fez",
+        "image": "/gliddencup/draft/map-fez.png"
+      },
+      "sunburn": {
+        "name": "Sunburn",
+        "image": "/gliddencup/draft/map-sunburn.png"
+      },
+      "ring-of-reeds": {
+        "name": "Ring of Reeds",
+        "image": "/gliddencup/draft/map-ring-of-reeds.png"
+      },
+      "arabia": {
+        "name": "Arabia",
+        "image": "/gliddencup/draft/map-arabia.png"
+      },
+      "arena": {
+        "name": "Arena",
+        "image": "/gliddencup/draft/map-arena.png"
+      },
+      "budapest": {
+        "name": "Budapest",
+        "image": "/gliddencup/draft/map-budapest.png"
+      },
+      "nomad": {
+        "name": "Nomad",
+        "image": "/gliddencup/draft/map-nomad.png"
+      },
+      "four-lakes": {
+        "name": "Four Lakes",
+        "image": "/gliddencup/draft/map-four-lakes.png"
+      },
+      "mired": {
+        "name": "Mired",
+        "image": "/gliddencup/draft/map-mired.png"
+      },
+      "Dorothea Quarry": {
+        "name": "Dorothea Quarry",
+        "image": "/gliddencup/draft/map-dorothea-quarry.webp"
+      },
+      "Dry Graveyards": {
+        "name": "Dry Graveyards",
+        "image": "/gliddencup/draft/map-dry-graveyards.png"
+      }
+    },
+    "civ": {
+      "Spanish": {
+        "name": "Spanish",
+        "image": "/gliddencup/draft/civ-spanish.png"
+      },
+      "Bohemians": {
+        "name": "Bohemians",
+        "image": "/gliddencup/draft/civ-bohemians.png"
+      },
+      "Burgundians": {
+        "name": "Burgundians",
+        "image": "/gliddencup/draft/civ-burgundians.png"
+      },
+      "Turks": {
+        "name": "Turks",
+        "image": "/gliddencup/draft/civ-turks.png"
+      },
+      "Berbers": {
+        "name": "Berbers",
+        "image": "/gliddencup/draft/civ-berbers.png"
+      },
+      "Varangians": {
+        "name": "Varangians",
+        "image": "/gliddencup/draft/civ-varangians.png"
+      },
+      "Italians": {
+        "name": "Italians",
+        "image": "/gliddencup/draft/civ-italians.png"
+      },
+      "Malay": {
+        "name": "Malay",
+        "image": "/gliddencup/draft/civ-malay.png"
+      },
+      "Byzantines": {
+        "name": "Byzantines",
+        "image": "/gliddencup/draft/civ-byzantines.png"
+      },
+      "Japanese": {
+        "name": "Japanese",
+        "image": "/gliddencup/draft/civ-japanese.png"
+      },
+      "Persians": {
+        "name": "Persians",
+        "image": "/gliddencup/draft/civ-persians.png"
+      },
+      "Malians": {
+        "name": "Malians",
+        "image": "/gliddencup/draft/civ-malians.png"
+      },
+      "Romans": {
+        "name": "Romans",
+        "image": "/gliddencup/draft/civ-romans.png"
+      },
+      "Dravidians": {
+        "name": "Dravidians",
+        "image": "/gliddencup/draft/civ-dravidians.png"
+      },
+      "Lithuanians": {
+        "name": "Lithuanians",
+        "image": "/gliddencup/draft/civ-lithuanians.png"
+      },
+      "Chinese": {
+        "name": "Chinese",
+        "image": "/gliddencup/draft/civ-chinese.png"
+      },
+      "Goths": {
+        "name": "Goths",
+        "image": "/gliddencup/draft/civ-goths.png"
+      },
+      "Shu": {
+        "name": "Shu",
+        "image": "/gliddencup/draft/civ-shu.png"
+      },
+      "Koreans": {
+        "name": "Koreans",
+        "image": "/gliddencup/draft/civ-koreans.png"
+      },
+      "Celts": {
+        "name": "Celts",
+        "image": "/gliddencup/draft/civ-celts.png"
+      },
+      "Saracens": {
+        "name": "Saracens",
+        "image": "/gliddencup/draft/civ-saracens.png"
+      },
+      "Armenians": {
+        "name": "Armenians",
+        "image": "/gliddencup/draft/civ-armenians.png"
+      },
+      "Bengalis": {
+        "name": "Bengalis",
+        "image": "/gliddencup/draft/civ-bengalis.png"
+      },
+      "Mapuche": {
+        "name": "Mapuche",
+        "image": "/gliddencup/draft/civ-mapuche.png"
+      },
+      "Vietnamese": {
+        "name": "Vietnamese",
+        "image": "/gliddencup/draft/civ-vietnamese.png"
+      },
+      "Huns": {
+        "name": "Huns",
+        "image": "/gliddencup/draft/civ-huns.png"
+      },
+      "Magyars": {
+        "name": "Magyars",
+        "image": "/gliddencup/draft/civ-magyars.png"
+      },
+      "Georgians": {
+        "name": "Georgians",
+        "image": "/gliddencup/draft/civ-georgians.png"
+      },
+      "Britons": {
+        "name": "Britons",
+        "image": "/gliddencup/draft/civ-britons.png"
+      },
+      "Wei": {
+        "name": "Wei",
+        "image": "/gliddencup/draft/civ-wei.png"
+      },
+      "Portuguese": {
+        "name": "Portuguese",
+        "image": "/gliddencup/draft/civ-portuguese.png"
+      },
+      "Ethiopians": {
+        "name": "Ethiopians",
+        "image": "/gliddencup/draft/civ-ethiopians.png"
+      },
+      "Hindustanis": {
+        "name": "Hindustanis",
+        "image": "/gliddencup/draft/civ-hindustanis.png"
+      },
+      "Tatars": {
+        "name": "Tatars",
+        "image": "/gliddencup/draft/civ-tatars.png"
+      },
+      "Mongols": {
+        "name": "Mongols",
+        "image": "/gliddencup/draft/civ-mongols.png"
+      },
+      "Danes": {
+        "name": "Danes",
+        "image": "/gliddencup/draft/civ-danes.png"
+      },
+      "Khitans": {
+        "name": "Khitans",
+        "image": "/gliddencup/draft/civ-khitans.png"
+      },
+      "Wu": {
+        "name": "Wu",
+        "image": "/gliddencup/draft/civ-wu.png"
+      },
+      "Sicilians": {
+        "name": "Sicilians",
+        "image": "/gliddencup/draft/civ-sicilians.png"
+      },
+      "Tupi": {
+        "name": "Tupi",
+        "image": "/gliddencup/draft/civ-tupi.png"
+      },
+      "Jurchens": {
+        "name": "Jurchens",
+        "image": "/gliddencup/draft/civ-jurchens.png"
+      },
+      "Khmer": {
+        "name": "Khmer",
+        "image": "/gliddencup/draft/civ-khmer.png"
+      },
+      "Cumans": {
+        "name": "Cumans",
+        "image": "/gliddencup/draft/civ-cumans.png"
+      },
+      "Mayans": {
+        "name": "Mayans",
+        "image": "/gliddencup/draft/civ-mayans.png"
+      },
+      "Muisca": {
+        "name": "Muisca",
+        "image": "/gliddencup/draft/civ-muisca.png"
+      },
+      "Saxons": {
+        "name": "Saxons",
+        "image": "/gliddencup/draft/civ-saxons.png"
+      },
+      "Teutons": {
+        "name": "Teutons",
+        "image": "/gliddencup/draft/civ-teutons.png"
+      },
+      "Aztecs": {
+        "name": "Aztecs",
+        "image": "/gliddencup/draft/civ-aztecs.png"
+      },
+      "Franks": {
+        "name": "Franks",
+        "image": "/gliddencup/draft/civ-franks.png"
+      },
+      "Vikings": {
+        "name": "Vikings",
+        "image": "/gliddencup/draft/civ-vikings.png"
+      },
+      "Slavs": {
+        "name": "Slavs",
+        "image": "/gliddencup/draft/civ-slavs.png"
+      },
+      "Bulgarians": {
+        "name": "Bulgarians",
+        "image": "/gliddencup/draft/civ-bulgarians.png"
+      }
+    }
+  },
+  "matches": [
+    {
+      "slot": "R1-M1",
+      "round": "Achtelfinale",
+      "a": "Apfelstrudel",
+      "b": "Palatschinken",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "nomad"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "four-lakes"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Burgundians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Turks"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Berbers"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Byzantines"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Romans"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Dravidians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Chinese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Goths"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Shu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Celts"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "four-lakes",
+          "civs": {
+            "a": "Romans",
+            "b": "Lithuanians"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Chinese",
+            "b": "Shu"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "nomad",
+          "civs": {
+            "a": "Celts",
+            "b": "Dravidians"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M2",
+      "round": "Achtelfinale",
+      "a": "Linzer Torte",
+      "b": "Buchtel",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "nomad"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Saracens"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bengalis"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mapuche"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Burgundians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Turks"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Shu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Varangians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Malians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Dravidians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Huns"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "nomad",
+          "civs": {
+            "a": "Malians",
+            "b": "Dravidians"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "four-lakes",
+          "civs": {
+            "a": "Lithuanians",
+            "b": "Varangians"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Turks",
+            "b": "Vietnamese"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M3",
+      "round": "Achtelfinale",
+      "a": "Germknödel",
+      "b": "Pofese",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "arabia"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Dorothea Quarry"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Magyars"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Georgians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Britons"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Portuguese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Ethiopians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Tatars"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Huns"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Malians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Mongols"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Romans"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Bohemians"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "Dorothea Quarry",
+          "civs": {
+            "a": "Koreans",
+            "b": "Mongols"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "arabia",
+          "civs": {
+            "a": "Vietnamese",
+            "b": "Romans"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M4",
+      "round": "Achtelfinale",
+      "a": "Mozartkugel",
+      "b": "Rehrücken",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "arena"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Danes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Khitans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Burgundians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Portuguese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Byzantines"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Bengalis"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Wu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Saracens"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Dravidians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Malay"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Magyars"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Celts"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Ethiopians"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Dravidians",
+            "b": "Magyars"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "sunburn",
+          "civs": {
+            "a": "Ethiopians",
+            "b": "Celts"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M5",
+      "round": "Achtelfinale",
+      "a": "Gugelhupf",
+      "b": "Punschkrapfen",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "sunburn"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Britons"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Ethiopians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Sicilians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Tupi"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mapuche"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wu"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Jurchens"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Goths"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Khmer"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Cumans"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Mayans"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "sunburn",
+          "civs": {
+            "a": "Mayans",
+            "b": "Italians"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "Fez",
+          "civs": {
+            "a": "Khmer",
+            "b": "Cumans"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M6",
+      "round": "Achtelfinale",
+      "a": "Mohnnudel",
+      "b": "Wiener Melange",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "nomad"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Dorothea Quarry"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Magyars"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Malians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Tatars"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Berbers"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Georgians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Byzantines"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "Dorothea Quarry",
+          "civs": {
+            "a": "Hindustanis",
+            "b": "Tatars"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "nomad",
+          "civs": {
+            "a": "Berbers",
+            "b": "Lithuanians"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M7",
+      "round": "Achtelfinale",
+      "a": "Nockerl",
+      "b": "Golatsche",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "nomad"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Dry Graveyards"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Magyars"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Tupi"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Muisca"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dravidians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Britons"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Persians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Bengalis"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Goths"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Byzantines"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Malay"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Saxons"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Georgians"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "Dry Graveyards",
+          "civs": {
+            "a": "Byzantines",
+            "b": "Saxons"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "mired",
+          "civs": {
+            "a": "Georgians",
+            "b": "Goths"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R1-M8",
+      "round": "Achtelfinale",
+      "a": "Sachertorte",
+      "b": "Kaiserschmarrn",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "arabia"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Romans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Berbers"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Cumans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bengalis"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Burgundians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Magyars"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Turks"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Portuguese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Khitans"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Georgians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Teutons"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Byzantines"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "arabia",
+          "civs": {
+            "a": "Byzantines",
+            "b": "Turks"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Italians",
+            "b": "Portuguese"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R2-M1",
+      "round": "Viertelfinale",
+      "a": "Apfelstrudel",
+      "b": "Buchtel",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "arabia"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Goths"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Turks"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Teutons"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Aztecs"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Chinese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Romans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Franks"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Vikings"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Shu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Japanese"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "arabia",
+          "civs": {
+            "a": "Franks",
+            "b": "Shu"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "mired",
+          "civs": {
+            "a": "Vikings",
+            "b": "Persians"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Armenians",
+            "b": "Vietnamese"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R2-M2",
+      "round": "Viertelfinale",
+      "a": "Germknödel",
+      "b": "Rehrücken",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Fez"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Shu"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bengalis"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Georgians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Malians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dravidians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Khitans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Huns"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Varangians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Slavs"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Celts"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Koreans"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "Fez",
+          "civs": {
+            "a": "Varangians",
+            "b": "Lithuanians"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "four-lakes",
+          "civs": {
+            "a": "Vietnamese",
+            "b": "Hindustanis"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "budapest",
+          "civs": {
+            "a": "Japanese",
+            "b": "Slavs"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R2-M3",
+      "round": "Viertelfinale",
+      "a": "Punschkrapfen",
+      "b": "Mohnnudel",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "nomad"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "four-lakes"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Magyars"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Wu"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Ethiopians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Romans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Saxons"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Vietnamese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Berbers"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Vikings"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Dravidians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Malians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Chinese"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "four-lakes",
+          "civs": {
+            "a": "Italians",
+            "b": "Malians"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "nomad",
+          "civs": {
+            "a": "Vikings",
+            "b": "Vietnamese"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R2-M4",
+      "round": "Viertelfinale",
+      "a": "Golatsche",
+      "b": "Kaiserschmarrn",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Dorothea Quarry"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Tupi"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Muisca"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mapuche"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Magyars"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Goths"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Georgians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Vikings"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Bulgarians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Wu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Mayans"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Jurchens"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Tatars"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "Dorothea Quarry",
+          "civs": {
+            "a": "Italians",
+            "b": "Wu"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "mired",
+          "civs": {
+            "a": "Mayans",
+            "b": "Jurchens"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R3-M1",
+      "round": "Halbfinale",
+      "a": "Germknödel",
+      "b": "Apfelstrudel",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "mired"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "arabia"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Portuguese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Turks"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Huns"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Romans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Malay"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Bulgarians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Celts"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Chinese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Franks"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Ethiopians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Aztecs"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Byzantines"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Varangians"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "arabia",
+          "civs": {
+            "a": "Varangians",
+            "b": "Franks"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "budapest",
+          "civs": {
+            "a": "Japanese",
+            "b": "Byzantines"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Ethiopians",
+            "b": "Aztecs"
+          },
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "slot": "R3-M2",
+      "round": "Halbfinale",
+      "a": "Punschkrapfen",
+      "b": "Kaiserschmarrn",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "arena"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "budapest"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Fez"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "sunburn"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Shu"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Dravidians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Portuguese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Goths"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Cumans"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Khitans"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wei"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Spanish"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Vikings"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Italians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Wu"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Armenians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Chinese"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Saxons"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Georgians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Byzantines"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "sunburn",
+          "civs": {
+            "a": "Chinese",
+            "b": "Armenians"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "Dorothea Quarry",
+          "civs": {
+            "a": "Italians",
+            "b": "Wu"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "mired",
+          "civs": {
+            "a": "Persians",
+            "b": "Georgians"
+          },
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "slot": "R4-M1",
+      "round": "Finale",
+      "a": "Kaiserschmarrn",
+      "b": "Germknödel",
+      "drafts": [
+        {
+          "type": "map",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "nomad"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Dry Graveyards"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "budapest"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Dorothea Quarry"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "four-lakes"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "arabia"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "sunburn"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "ring-of-reeds"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "arena"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "mired"
+            },
+            {
+              "by": null,
+              "action": "pick",
+              "option": "Fez"
+            }
+          ]
+        },
+        {
+          "type": "civ",
+          "actions": [
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Mongols"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Portuguese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Italians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Persians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Varangians"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Saracens"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Bohemians"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Hindustanis"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Japanese"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Wu"
+            },
+            {
+              "by": "b",
+              "action": "ban",
+              "option": "Britons"
+            },
+            {
+              "by": "a",
+              "action": "ban",
+              "option": "Romans"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Armenians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Lithuanians"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Magyars"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Georgians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Bengalis"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Goths"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Ethiopians"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Berbers"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Jurchens"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Malay"
+            },
+            {
+              "by": "b",
+              "action": "pick",
+              "option": "Koreans"
+            },
+            {
+              "by": "a",
+              "action": "pick",
+              "option": "Turks"
+            }
+          ]
+        }
+      ],
+      "played": [
+        {
+          "map": "arena",
+          "civs": {
+            "a": "Bengalis",
+            "b": "Ethiopians"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "budapest",
+          "civs": {
+            "a": "Georgians",
+            "b": "Lithuanians"
+          },
+          "winner": "b"
+        },
+        {
+          "map": "Fez",
+          "civs": {
+            "a": "Berbers",
+            "b": "Magyars"
+          },
+          "winner": "a"
+        },
+        {
+          "map": "mired",
+          "civs": {
+            "a": "Jurchens",
+            "b": "Goths"
+          },
+          "winner": "a"
+        }
+      ]
+    }
+  ]
+}

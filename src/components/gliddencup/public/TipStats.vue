@@ -18,7 +18,7 @@
       <v-select
         v-if="!mdAndUp"
         v-model="view"
-        :items="VIEWS"
+        :items="views"
         item-title="title"
         item-value="value"
         label="Auswertung"
@@ -27,7 +27,7 @@
       />
       <!-- Schrittliste: zeigt, was kommt und was schon aufgelöst ist; jeder Eintrag springt dorthin. -->
       <nav v-else class="ts-steps" aria-label="Auswertungen">
-        <template v-for="g in deck.groups" :key="g.value">
+        <template v-for="g in deck.groups.value" :key="g.value">
           <template v-if="g.value === 'questions'">
             <div class="ts-group">{{ g.title }}</div>
             <button
@@ -90,7 +90,7 @@
         <h2 class="d-sr-only">{{ current.title }}</h2>
         <p v-if="current.text" class="text-body-2 text-medium-emphasis mb-4">{{ current.text }}</p>
 
-      <v-table v-else-if="view === 'ranking'" density="compact">
+      <v-table v-if="view === 'ranking'" density="compact">
         <thead>
           <tr>
             <th class="gc-rank">#</th>
@@ -234,6 +234,49 @@
         </template>
       </template>
 
+      <template v-else-if="(view === 'maps' || view === 'civs') && drafts">
+        <v-table density="compact" class="mb-6">
+          <thead>
+            <tr>
+              <th>{{ view === 'maps' ? 'Map' : 'Civ' }}</th>
+              <th class="text-right">Gespielt</th>
+              <th class="text-right">{{ view === 'maps' ? 'Gepickt (Admin-Pick)' : 'Gepickt' }}</th>
+              <th class="text-right">{{ view === 'maps' ? 'Nicht gepickt' : 'Gebannt' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="o in sortBy(drafts[view].rows, 'played')" :key="o.id">
+              <td>{{ o.name }}</td>
+              <td class="text-right">{{ o.played }}</td>
+              <td class="text-right">{{ o.picks + o.decider }}<span v-if="o.decider" class="text-medium-emphasis"> ({{ o.decider }})</span></td>
+              <td v-if="view === 'civs'" class="text-right">{{ o.bans }}</td>
+              <td v-else class="text-right">
+                <v-tooltip v-if="notPickedNote(o)" :text="`Tatsächlich gebannt: ${notPickedNote(o)}`" location="top">
+                  <!-- Stern neben der Zahl statt in der Spalte, damit die Zahlen bündig bleiben. -->
+                  <template #activator="{ props: tip }"><span v-bind="tip" class="position-relative">{{ o.notPicked }}<span class="position-absolute" style="left: 100%">*</span></span></template>
+                </v-tooltip>
+                <template v-else>{{ o.notPicked }}</template>
+              </td>
+            </tr>
+          </tbody>
+        </v-table>
+
+        <h3 class="text-subtitle-1 font-weight-medium mb-1">Je Spieler</h3>
+        <v-table density="compact">
+          <thead>
+            <tr><th>Spieler</th><th>Gebannt</th><th>Gepickt</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="p in drafts.playerPages.flat()" :key="p.pseudonym">
+              <td><PseudonymCell :pseudonym="p.pseudonym" :truth="truth.get(p.pseudonym)" /></td>
+              <td v-for="action in ['ban', 'pick']" :key="action" class="py-1">
+                {{ countList(p[draftType][action], draftData.options[draftType]) || '—' }}
+              </td>
+            </tr>
+          </tbody>
+        </v-table>
+      </template>
+
       </template>
     </v-col>
   </v-row>
@@ -247,6 +290,9 @@ import RevealStage from './reveal/RevealStage.vue'
 import StageFit from './reveal/StageFit.vue'
 import { pct, summarize } from './reveal/reveal'
 import { useRevealDeck } from './reveal/deck'
+import { draftData, draftSummary } from './reveal/drafts'
+import { notPickedNote, sortBy } from '@/services/gliddencupDrafts'
+import { truthMap } from '@/services/gliddencupApi'
 import StepBar, { onStepKey } from './StepBar.vue'
 import { mysteryGroups, mysteryResult, questionResult } from '@/services/gliddencupStats'
 
@@ -265,13 +311,20 @@ const VIEWS = [
   { value: 'questions', title: 'Zusatzfragen', text: '' },
   { value: 'recognized', title: 'Wer wurde erkannt?', text: 'Wer hinter welchem Pseudonym steckte und wie viele es erkannt haben, am häufigsten erkannt zuerst.' },
   { value: 'players', title: 'Spieler-Vermutungen', text: 'Wen die Spieler nach ihrem Match hinter ihrem Gegner vermutet haben.' },
+  { value: 'maps', title: 'Maps', text: 'Maps aus den aoe2cm-Drafts der Matches.' },
+  { value: 'civs', title: 'Civs', text: 'Civs aus den aoe2cm-Drafts der Matches.' },
   { value: 'ranking', title: 'Rangliste', text: 'Ein Punkt je richtigem Pseudonym plus die Punkte aus Zusatzfragen und Guy Glidden. „Allein richtig“ zählt Treffer, die sonst niemand hatte; „Die Community“ tippt je Pseudonym den häufigsten Namen.' },
 ]
 
 const { mdAndUp } = useDisplay()
 const showOpen = ref(false)
+const drafts = computed(() => draftSummary(props.tournament))
+const views = computed(() => VIEWS.filter(v => !['maps', 'civs'].includes(v.value) || drafts.value))
+const draftType = computed(() => (view.value === 'maps' ? 'map' : 'civ'))
 const view = ref(VIEWS[0].value)
 const current = computed(() => VIEWS.find(v => v.value === view.value))
+const truth = computed(() => truthMap(props.tournament))
+const countList = (list, options) => list.map(o => `${options[o.id].name}${o.count > 1 ? ` ×${o.count}` : ''}`).join(', ')
 const overview = computed(() => ({
   users: props.users,
   picksByUser: props.picksByUser,

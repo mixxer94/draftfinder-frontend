@@ -25,6 +25,18 @@
       :awards="summary.awards"
     />
     <PlayerGuessPanel v-else-if="summary && item === 'players'" key="players" :players="summary.players" />
+    <DraftMapsPanel v-else-if="drafts && item === 'draft-maps'" key="draft-maps" :stats="drafts.maps" />
+    <DraftCivsPanel v-else-if="drafts && item === 'draft-civs'" key="draft-civs" :stats="drafts.civs" />
+    <DraftPlayersPanel
+      v-else-if="drafts && (item === 'draft-map-players' || item === 'draft-civ-players')"
+      :key="`${item}-${page}`"
+      :players="drafts.playerPages[page]"
+      :type="item === 'draft-map-players' ? 'map' : 'civ'"
+      :options="draftData.options[item === 'draft-map-players' ? 'map' : 'civ']"
+      :truth="truthMap(tournament)"
+      :page="page"
+      :page-count="drafts.playerPages.length"
+    />
     <NumberLine
       v-else-if="question?.type === 'NUMBER'"
       :key="question.id"
@@ -46,8 +58,13 @@
 
 <script setup>
 import { computed } from 'vue'
+import { truthMap } from '@/services/gliddencupApi'
 import { isAccepted, mysteryGroups, mysteryResult, questionResult } from '@/services/gliddencupStats'
 import ChoiceBars from './ChoiceBars.vue'
+import DraftCivsPanel from './DraftCivsPanel.vue'
+import DraftMapsPanel from './DraftMapsPanel.vue'
+import DraftPlayersPanel from './DraftPlayersPanel.vue'
+import { draftData, draftSummary } from './drafts'
 import NameWall from './NameWall.vue'
 import NumberLine from './NumberLine.vue'
 import PlayerGuessPanel from './PlayerGuessPanel.vue'
@@ -58,7 +75,8 @@ import { summarize } from './reveal'
 /**
  * Eine Folie der Auflösung auf einer Fläche von 1920 × 1080 px: eine
  * Zusatzfrage (ihre ID) oder „mystery“, je mit oder ohne Lösung, oder eine
- * Seite (`page`) der Gesamtauswertungen „recognized“, „players“, „ranking“.
+ * Seite (`page`) der Gesamtauswertungen „recognized“, „players“, „ranking“
+ * oder der Draft-Auswertung „draft-maps“, „draft-map-players“, „draft-civs“, „draft-civ-players“.
  * Ohne Daten oder mit unbekannter Frage bleibt sie leer.
  */
 const props = defineProps({
@@ -72,7 +90,9 @@ const props = defineProps({
 
 const SUMMARIES = ['recognized', 'players', 'ranking']
 const ready = computed(() => !!(props.tournament && props.overview))
-const question = computed(() => (ready.value && props.item !== 'mystery' && !SUMMARIES.includes(props.item)
+const isDraft = computed(() => props.item?.startsWith('draft-'))
+const drafts = computed(() => (isDraft.value ? draftSummary(props.tournament) : null))
+const question = computed(() => (ready.value && props.item !== 'mystery' && !isDraft.value && !SUMMARIES.includes(props.item)
   ? props.tournament.questions.find(q => q.id === props.item) ?? null
   : null))
 const result = computed(() => question.value && questionResult(question.value, props.overview.users, props.overview.answersByUser))
