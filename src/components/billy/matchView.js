@@ -4,8 +4,17 @@ export function formatTime (value) {
   return new Date(value).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' })
 }
 
-export function formatDuration (seconds) {
-  if (seconds === null || seconds === undefined) return '—'
+// Ranked läuft mit 1,7-facher Geschwindigkeit
+const GAME_SPEED = 1.7
+
+/**
+ * Spielzeit aus der Echtzeit der Match-History. Der Ladebildschirm steckt in
+ * der Echtzeit mit drin, deshalb liegt das Ergebnis meist 1–2 Minuten über
+ * der Spielzeit, die aoe2companion zeigt.
+ */
+export function formatDuration (realSeconds) {
+  if (realSeconds === null || realSeconds === undefined) return '—'
+  const seconds = realSeconds * GAME_SPEED
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
   return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`
