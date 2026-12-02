@@ -11,37 +11,42 @@
       </v-btn>
     </div>
 
-    <!-- Accounts mit aktueller Elo je Ladder -->
-    <v-row dense class="mb-2">
-      <v-col v-for="account in accounts" :key="account.profileId" cols="12" sm="6" md="3">
-        <v-card variant="tonal" class="h-100">
-          <v-card-text class="py-3">
-            <a
-              class="text-body-2 font-weight-medium text-decoration-none"
-              :href="`https://www.aoe2companion.com/players/${account.profileId}`"
-              target="_blank"
-              rel="noopener"
-            >{{ account.alias || account.profileId }}</a>
-            <div class="text-caption text-medium-emphasis mb-2">
-              zuletzt {{ formatDate(account.lastPlayedAt) }}
-            </div>
-            <div class="d-flex flex-wrap ga-1">
-              <v-chip
-                v-for="(elo, ladder) in account.elo"
-                :key="ladder"
-                size="small"
-                variant="outlined"
-                :title="`Stand nach der Partie vom ${formatDate(elo.at)}`"
-              >
-                {{ ladder }} <strong class="ml-1">{{ elo.rating }}</strong>
-              </v-chip>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
+    <!-- Accounts und Namen sind Nebensache, die Spielhistorie steht im Vordergrund -->
+    <button type="button" class="accounts-toggle text-body-2 mb-3" :aria-expanded="showAccounts" @click="showAccounts = !showAccounts">
+      <v-icon size="18">{{ showAccounts ? 'mdi-chevron-down' : 'mdi-chevron-right' }}</v-icon>
+      Accounts und Namen
+    </button>
 
-    <BillyAliases />
+    <template v-if="showAccounts">
+      <v-row dense class="mb-2">
+        <v-col v-for="account in accounts" :key="account.profileId" cols="12" sm="6" md="3">
+          <v-card variant="tonal" class="h-100">
+            <v-card-text class="py-3">
+              <a
+                class="text-body-2 font-weight-medium text-decoration-none"
+                :href="`https://www.aoe2companion.com/players/${account.profileId}`"
+                target="_blank"
+                rel="noopener"
+              >{{ account.alias || account.profileId }}</a>
+              <div class="text-caption text-medium-emphasis mb-2">
+                zuletzt {{ formatDate(account.lastPlayedAt) }}
+              </div>
+              <div
+                v-for="ladder in ACCOUNT_LADDERS"
+                :key="ladder.key"
+                class="d-flex text-body-2"
+                :title="account.elo[ladder.key] ? `Stand nach der Partie vom ${formatDate(account.elo[ladder.key].at)}` : null"
+              >
+                <span class="text-medium-emphasis" style="width: 4.5rem">{{ ladder.label }}</span>
+                <strong class="tabular">{{ account.elo[ladder.key]?.rating ?? '—' }}</strong>
+              </div>
+            </v-card-text>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <BillyAliases />
+    </template>
 
     <div class="d-flex align-center flex-wrap ga-4 mb-4">
       <v-text-field
@@ -60,13 +65,7 @@
     <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
 
     <div v-for="day in days" :key="day.key" class="mb-6">
-      <div class="d-flex align-baseline ga-2 mb-2">
-        <h3 class="text-subtitle-1 font-weight-medium">{{ day.title }}</h3>
-        <span class="text-caption text-medium-emphasis">
-          {{ day.matches.length }} {{ day.matches.length === 1 ? 'Partie' : 'Partien' }} ·
-          {{ day.wins }}–{{ day.matches.length - day.wins }}
-        </span>
-      </div>
+      <h3 class="text-subtitle-1 font-weight-medium mb-2">{{ day.title }}</h3>
 
       <div class="matches">
         <BillyMatchCard v-for="match in day.matches" :key="match.matchId" :match="match" />
@@ -93,6 +92,12 @@ import BillyAliases from '../components/BillyAliases.vue'
 
 const PAGE_SIZE = 100
 
+// Die Account-Karten zeigen bewusst nur die Random-Map-Ladders, Empire Wars bleibt draußen
+const ACCOUNT_LADDERS = [
+  { key: 'RM 1v1', label: 'RM 1v1' },
+  { key: 'RM TG', label: 'TG' }
+]
+
 const accounts = ref([])
 const matches = ref([])
 const hasMore = ref(false)
@@ -100,6 +105,7 @@ const loading = ref(false)
 const error = ref('')
 const playerQuery = ref('')
 const withChat = ref(true)
+const showAccounts = ref(false)
 
 const days = computed(() => {
   const groups = []
@@ -112,13 +118,11 @@ const days = computed(() => {
         title: new Date(match.startedAt).toLocaleDateString('de-DE', {
           timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
         }),
-        matches: [],
-        wins: 0
+        matches: []
       }
       groups.push(day)
     }
     day.matches.push(match)
-    if (match.outcome === 1) day.wins++
   }
   return groups
 })
@@ -188,4 +192,8 @@ onMounted(reload)
 
 <style scoped>
 .matches { display: flex; flex-direction: column; gap: 10px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.accounts-toggle { display: inline-flex; align-items: center; gap: 2px; font-weight: 500; color: rgba(var(--v-theme-on-surface), 0.75); cursor: pointer; border-radius: 4px; }
+.accounts-toggle:hover { color: rgb(var(--v-theme-on-surface)); }
+.accounts-toggle:focus-visible { outline: 2px solid rgb(var(--v-theme-secondary)); outline-offset: 2px; }
 </style>

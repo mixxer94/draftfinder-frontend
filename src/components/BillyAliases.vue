@@ -2,10 +2,7 @@
 <template>
   <v-card variant="tonal" class="mb-4">
     <v-card-text>
-      <div class="d-flex align-baseline flex-wrap ga-2 mb-3">
-        <span class="text-subtitle-2">Billys Namen</span>
-        <span class="text-caption text-medium-emphasis">{{ aliases.length }} Pseudonyme, neueste zuerst</span>
-      </div>
+      <div class="text-subtitle-2 mb-3">Billys Namen</div>
 
       <div v-if="error" class="text-caption text-error">{{ error }}</div>
 
