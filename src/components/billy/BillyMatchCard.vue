@@ -35,6 +35,20 @@
     </ol>
 
     <footer class="foot text-caption text-medium-emphasis">
+      <button
+        v-if="lines.length"
+        type="button"
+        class="like"
+        :class="{ liked }"
+        :aria-pressed="liked"
+        :title="likeHint"
+        :disabled="likeBusy"
+        @click="toggleLike"
+      >
+        <v-icon size="16">{{ liked ? 'mdi-heart' : 'mdi-heart-outline' }}</v-icon>
+        <span class="d-sr-only">Gefällt mir</span>
+        <span v-if="likes">{{ likes }}</span>
+      </button>
       <span v-if="chatNote(match)">{{ chatNote(match) }}</span>
       <a :href="matchUrl(match)" target="_blank" rel="noopener">aoe2companion</a>
       <a v-if="match.replayProfileId" :href="replayUrl(match)" target="_blank" rel="noopener">Replay</a>
@@ -43,7 +57,8 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import axios from 'axios'
 import BillyElo from './BillyElo.vue'
 import {
   chatLines, chatNote, formatDuration, formatTime, matchSize, matchUrl, playerElo, profileUrl, replayUrl
@@ -54,6 +69,48 @@ const props = defineProps({ match: { type: Object, required: true } })
 const won = computed(() => props.match.outcome === 1)
 const duel = computed(() => props.match.opponents.length === 1 && !props.match.team.length)
 const lines = computed(() => chatLines(props.match))
+
+const likes = ref(props.match.likes || 0)
+const liked = ref(Boolean(props.match.liked))
+const likeBusy = ref(false)
+const likeHint = ref(null)
+
+// Beim Neuladen bleibt die Karte bestehen (gleicher key), bekommt aber frische Daten
+watch(() => props.match, match => {
+  likes.value = match.likes || 0
+  liked.value = Boolean(match.liked)
+})
+
+/**
+ * Zeigt den Klick sofort an und übernimmt danach den Stand des Servers.
+ * Der Server begrenzt Likes je Netzwerk; dann bleibt der Like aus.
+ */
+async function toggleLike () {
+  const wasLiked = liked.value
+  liked.value = !wasLiked
+  likes.value += wasLiked ? -1 : 1
+  likeBusy.value = true
+  likeHint.value = null
+  try {
+    const url = `/api/billy/matches/${props.match.matchId}/like`
+    const { data } = wasLiked ? await axios.delete(url) : await axios.post(url)
+    likes.value = data.likes
+    liked.value = data.liked
+  } catch (e) {
+    const data = e.response?.data
+    if (e.response?.status === 429 && data?.likes !== undefined) {
+      likes.value = data.likes
+      liked.value = data.liked
+      likeHint.value = 'Aus deinem Netzwerk kamen schon zu viele Likes'
+    } else {
+      liked.value = wasLiked
+      likes.value += wasLiked ? 1 : -1
+      console.error('Error toggling billy like:', e)
+    }
+  } finally {
+    likeBusy.value = false
+  }
+}
 </script>
 
 <style scoped>
@@ -120,6 +177,9 @@ const lines = computed(() => chatLines(props.match))
 
 .foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .foot a { color: inherit; }
+.like { display: inline-flex; align-items: center; gap: 4px; color: inherit; cursor: pointer; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.like:hover, .like.liked { color: rgb(var(--v-theme-error)); }
+.like:focus-visible { outline: 2px solid rgb(var(--v-theme-secondary)); outline-offset: 2px; }
 
 @media (max-width: 600px) {
   .transcript { grid-template-columns: 2.75rem minmax(0, 1fr); }
