@@ -107,7 +107,7 @@ import axios from 'axios'
 import AppBar from '../components/AppBar.vue'
 import BillyMatchCard from '../components/billy/BillyMatchCard.vue'
 import BillyAliases from '../components/BillyAliases.vue'
-import { chatLines } from '../components/billy/matchView'
+import { billyTalks } from '../components/billy/matchView'
 
 const PAGE_SIZE = 100
 
@@ -127,11 +127,11 @@ const size = ref('1v1')
 const onlyLiked = ref(false)
 const showAccounts = ref(false)
 
-// Ob Billy schreibt, erkennt erst chatLines über seinen Platz im Replay; der
+// Ob Billy etwas schreibt, erkennt erst billyTalks über seinen Platz im Replay; der
 // Server filtert nur auf Chat überhaupt. Deshalb fällt der Rest hier heraus,
 // und das Weiterblättern hängt weiter an der letzten geladenen Partie.
 const visible = computed(() => withChat.value
-  ? matches.value.filter(m => chatLines(m).some(l => l.billy))
+  ? matches.value.filter(billyTalks)
   : matches.value)
 
 const days = computed(() => {

@@ -85,6 +85,17 @@ export function chatLines (match) {
   })
 }
 
+// Grüße und reine Taunts wie "11: ( Lachen )" sagen nichts über die Partie
+const FILLER = /^\s*(\d+:\s*\(.*\)|gg+|wp|ggwp|gg ?wp|gl|hf|gl ?hf|ty|thx)\s*$/i
+
+/**
+ * Ob Billy in der Partie wirklich etwas zu sagen hat: mindestens zwei
+ * Zeilen von ihm, die keine Grüße oder Taunts sind.
+ */
+export function billyTalks (match) {
+  return chatLines(match).filter(l => l.billy && !FILLER.test(l.message)).length >= 2
+}
+
 export function chatNote (match) {
   switch (match.replayStatus) {
     case 'pending': return 'Chat wird noch ausgelesen'
