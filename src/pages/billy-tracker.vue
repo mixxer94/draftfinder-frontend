@@ -5,6 +5,10 @@
     <div class="d-flex align-center flex-wrap ga-2 mb-4">
       <h2 class="text-h6">Billys Spielhistorie</h2>
       <v-spacer />
+      <v-btn-toggle v-model="size" mandatory density="compact" variant="outlined" divided color="secondary">
+        <v-btn value="1v1" size="small">1v1</v-btn>
+        <v-btn value="tg" size="small">TG</v-btn>
+      </v-btn-toggle>
       <v-tooltip text="Nur gelikte Chats" location="bottom">
         <template #activator="{ props: tip }">
           <v-btn
@@ -19,7 +23,7 @@
           />
         </template>
       </v-tooltip>
-      <v-tooltip text="Nur Partien mit Chat" location="bottom">
+      <v-tooltip text="Nur Partien, in denen Billy schreibt" location="bottom">
         <template #activator="{ props: tip }">
           <v-btn
             v-bind="tip"
@@ -27,7 +31,7 @@
             :color="withChat ? 'primary' : undefined"
             :variant="withChat ? 'tonal' : 'text'"
             :aria-pressed="withChat"
-            aria-label="Nur Partien mit Chat"
+            aria-label="Nur Partien, in denen Billy schreibt"
             size="small"
             @click="withChat = !withChat"
           />
@@ -86,7 +90,7 @@
       </div>
     </div>
 
-    <div v-if="!loading && !matches.length && !error" class="text-caption text-center py-6">
+    <div v-if="!loading && !visible.length && !error" class="text-caption text-center py-6">
       Keine Partien gefunden
     </div>
 
@@ -103,6 +107,7 @@ import axios from 'axios'
 import AppBar from '../components/AppBar.vue'
 import BillyMatchCard from '../components/billy/BillyMatchCard.vue'
 import BillyAliases from '../components/BillyAliases.vue'
+import { chatLines } from '../components/billy/matchView'
 
 const PAGE_SIZE = 100
 
@@ -118,12 +123,20 @@ const hasMore = ref(false)
 const loading = ref(false)
 const error = ref('')
 const withChat = ref(true)
+const size = ref('1v1')
 const onlyLiked = ref(false)
 const showAccounts = ref(false)
 
+// Ob Billy schreibt, erkennt erst chatLines über seinen Platz im Replay; der
+// Server filtert nur auf Chat überhaupt. Deshalb fällt der Rest hier heraus,
+// und das Weiterblättern hängt weiter an der letzten geladenen Partie.
+const visible = computed(() => withChat.value
+  ? matches.value.filter(m => chatLines(m).some(l => l.billy))
+  : matches.value)
+
 const days = computed(() => {
   const groups = []
-  for (const match of matches.value) {
+  for (const match of visible.value) {
     const key = new Date(match.startedAt).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' })
     let day = groups[groups.length - 1]
     if (day?.key !== key) {
@@ -160,6 +173,7 @@ async function loadPage (before) {
         limit: PAGE_SIZE,
         before: before || undefined,
         withChat: withChat.value ? 1 : undefined,
+        size: size.value,
         liked: onlyLiked.value ? 1 : undefined
       }
     })
@@ -192,7 +206,7 @@ function reload () {
   return loadPage()
 }
 
-watch([withChat, onlyLiked], () => loadPage())
+watch([withChat, onlyLiked, size], () => loadPage())
 
 onMounted(reload)
 </script>
