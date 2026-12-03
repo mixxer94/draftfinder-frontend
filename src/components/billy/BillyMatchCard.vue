@@ -23,6 +23,20 @@
       <span class="meta">
         <span v-if="matchSize(match)" class="text-medium-emphasis">{{ matchSize(match) }}</span>
         <span class="duration">{{ formatDuration(match.durationSeconds) }}</span>
+        <button
+          v-if="lines.length"
+          type="button"
+          class="like text-medium-emphasis"
+          :class="{ liked }"
+          :aria-pressed="liked"
+          :title="likeHint"
+          :disabled="likeBusy"
+          @click="toggleLike"
+        >
+          <v-icon size="18">{{ liked ? 'mdi-heart' : 'mdi-heart-outline' }}</v-icon>
+          <span class="d-sr-only">Gefällt mir</span>
+          <span v-if="likes">{{ likes }}</span>
+        </button>
       </span>
     </header>
 
@@ -35,20 +49,6 @@
     </ol>
 
     <footer class="foot text-caption text-medium-emphasis">
-      <button
-        v-if="lines.length"
-        type="button"
-        class="like"
-        :class="{ liked }"
-        :aria-pressed="liked"
-        :title="likeHint"
-        :disabled="likeBusy"
-        @click="toggleLike"
-      >
-        <v-icon size="16">{{ liked ? 'mdi-heart' : 'mdi-heart-outline' }}</v-icon>
-        <span class="d-sr-only">Gefällt mir</span>
-        <span v-if="likes">{{ likes }}</span>
-      </button>
       <span v-if="chatNote(match)">{{ chatNote(match) }}</span>
       <a :href="matchUrl(match)" target="_blank" rel="noopener">aoe2companion</a>
       <a v-if="match.replayProfileId" :href="replayUrl(match)" target="_blank" rel="noopener">Replay</a>
@@ -177,8 +177,8 @@ async function toggleLike () {
 
 .foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .foot a { color: inherit; }
-.like { display: inline-flex; align-items: center; gap: 4px; color: inherit; cursor: pointer; border-radius: 4px; font-variant-numeric: tabular-nums; }
-.like:hover, .like.liked { color: rgb(var(--v-theme-error)); }
+.like { align-self: center; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border-radius: 4px; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.like:hover, .like.liked { color: rgb(var(--v-theme-error)) !important; }
 .like:focus-visible { outline: 2px solid rgb(var(--v-theme-secondary)); outline-offset: 2px; }
 
 @media (max-width: 600px) {

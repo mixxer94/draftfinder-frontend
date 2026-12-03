@@ -5,6 +5,34 @@
     <div class="d-flex align-center flex-wrap ga-2 mb-4">
       <h2 class="text-h6">Billys Spielhistorie</h2>
       <v-spacer />
+      <v-tooltip text="Nur gelikte Chats" location="bottom">
+        <template #activator="{ props: tip }">
+          <v-btn
+            v-bind="tip"
+            :icon="onlyLiked ? 'mdi-heart' : 'mdi-heart-outline'"
+            :color="onlyLiked ? 'error' : undefined"
+            :variant="onlyLiked ? 'tonal' : 'text'"
+            :aria-pressed="onlyLiked"
+            aria-label="Nur gelikte Chats"
+            size="small"
+            @click="onlyLiked = !onlyLiked"
+          />
+        </template>
+      </v-tooltip>
+      <v-tooltip text="Nur Partien mit Chat" location="bottom">
+        <template #activator="{ props: tip }">
+          <v-btn
+            v-bind="tip"
+            :icon="withChat ? 'mdi-chat' : 'mdi-chat-outline'"
+            :color="withChat ? 'primary' : undefined"
+            :variant="withChat ? 'tonal' : 'text'"
+            :aria-pressed="withChat"
+            aria-label="Nur Partien mit Chat"
+            size="small"
+            @click="withChat = !withChat"
+          />
+        </template>
+      </v-tooltip>
       <v-btn variant="text" size="small" :loading="loading" @click="reload">
         <v-icon start>mdi-refresh</v-icon>
         Aktualisieren
@@ -48,20 +76,6 @@
       <BillyAliases />
     </template>
 
-    <div class="d-flex align-center flex-wrap ga-4 mb-4">
-      <v-text-field
-        v-model="playerQuery"
-        density="compact"
-        variant="outlined"
-        hide-details
-        clearable
-        prepend-inner-icon="mdi-magnify"
-        label="Mit oder gegen wen?"
-        style="max-width: 320px"
-      />
-      <v-switch v-model="withChat" color="primary" density="compact" hide-details label="Nur Partien mit Chat" />
-    </div>
-
     <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
 
     <div v-for="day in days" :key="day.key" class="mb-6">
@@ -103,8 +117,8 @@ const matches = ref([])
 const hasMore = ref(false)
 const loading = ref(false)
 const error = ref('')
-const playerQuery = ref('')
 const withChat = ref(true)
+const onlyLiked = ref(false)
 const showAccounts = ref(false)
 
 const days = computed(() => {
@@ -145,8 +159,8 @@ async function loadPage (before) {
       params: {
         limit: PAGE_SIZE,
         before: before || undefined,
-        player: playerQuery.value?.trim() || undefined,
-        withChat: withChat.value ? 1 : undefined
+        withChat: withChat.value ? 1 : undefined,
+        liked: onlyLiked.value ? 1 : undefined
       }
     })
     matches.value = before ? [...matches.value, ...data.matches] : data.matches
@@ -178,14 +192,7 @@ function reload () {
   return loadPage()
 }
 
-// Die Suche läuft serverseitig über die ganze Historie, nicht nur über die
-// geladenen Seiten - deshalb erst nach einer Tipppause abfragen
-let searchTimer = null
-watch(playerQuery, () => {
-  clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => loadPage(), 400)
-})
-watch(withChat, () => loadPage())
+watch([withChat, onlyLiked], () => loadPage())
 
 onMounted(reload)
 </script>
